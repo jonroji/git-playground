@@ -1,89 +1,86 @@
-# Weather App
+# Todo List App
 
-A simple, clean weather application built with HTML, CSS, and JavaScript. Get real-time weather data for any city in the world.
+A beautiful, feature-rich todo list application built with vanilla HTML, CSS, and JavaScript. Manage your tasks efficiently with a clean, modern UI.
 
 ## Features
 
-- 🌍 Search weather by city name
-- 🌡️ Display current temperature and "feels like" temperature
-- 💧 Show humidity, wind speed, and pressure
-- 📱 Responsive design for mobile and desktop
-- 🎨 Beautiful gradient UI
-- ⚡ Real-time data from OpenWeatherMap API
+- ✅ Add, complete, and delete tasks
+- 🎨 Modern gradient UI with smooth animations
+- 🔍 Filter tasks (All, Active, Completed)
+- 📊 Real-time statistics (Total & Completed count)
+- 💾 Persistent storage using LocalStorage
+- 📱 Fully responsive design for all devices
+- ⚡ No dependencies - pure vanilla JavaScript
+- 🎯 Task timestamps and visual feedback
+- 🗑️ Clear all completed tasks at once
 
 ## Getting Started
 
 ### Prerequisites
 
 - Modern web browser (Chrome, Firefox, Safari, Edge)
-- API key from [OpenWeatherMap](https://openweathermap.org/api)
+- No external dependencies required
 
 ### Installation
 
 1. Clone the repository
    ```bash
    git clone <repository-url>
-   cd weather-app
+   cd todo-app
    ```
 
-2. Get an API key:
-   - Visit [OpenWeatherMap](https://openweathermap.org/api)
-   - Sign up for a free account
-   - Get your API key from the dashboard
-
-3. Add your API key to `script.js`:
-   ```javascript
-   const API_KEY = 'YOUR_API_KEY_HERE';
-   ```
-
-4. Open `index.html` in your browser
+2. Open `index.html` in your browser - that's it!
 
 ## Usage
 
-1. Enter a city name in the search box
-2. Click "Search" or press Enter
-3. View the current weather information
+1. Type a task in the input field
+2. Click the "+" button or press Enter to add it
+3. Click the checkbox to mark tasks as complete
+4. Use filter buttons to view All, Active, or Completed tasks
+5. Click the trash icon to delete individual tasks
+6. Click "Clear Completed" to remove all finished tasks
 
 ## Project Structure
 
 ```
-weather-app/
-├── index.html       # HTML structure
-├── styles.css       # Styling and layout
-├── script.js        # JavaScript logic
+todo-app/
+├── index.html       # HTML structure with Font Awesome icons
+├── styles.css       # Beautiful CSS with animations and gradients
+├── script.js        # Task management logic with LocalStorage
 └── README.md        # This file
 ```
 
 ## Technologies Used
 
-- **HTML5** - Page structure
-- **CSS3** - Styling with flexbox and grid
-- **JavaScript ES6** - Weather data fetching and DOM manipulation
-- **OpenWeatherMap API** - Weather data source
+- **HTML5** - Semantic markup
+- **CSS3** - Gradient backgrounds, flexbox, animations, responsive design
+- **JavaScript ES6** - Task CRUD operations, filtering, persistence
+- **LocalStorage** - Data persistence across sessions
+- **Font Awesome 6** - Icon library
 
 ## Branches
 
-This project uses multiple branches for development:
-
+Development branches:
 - `main` - Production-ready code
 - `develop` - Development branch
-- `feature/*` - Feature branches
-- `bugfix/*` - Bug fix branches
+- `feature/forecast` - Future features
+- `feature/dark-mode` - Dark mode theme
+- `bugfix/api-error` - Bug fixes
+
+## Data Persistence
+
+Tasks are automatically saved to your browser's LocalStorage, so they persist even after closing the browser.
 
 ## License
 
-MIT License - feel free to use this project for learning or personal use.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a pull request.
+MIT License - feel free to use for personal or educational purposes.
 
 ## Future Enhancements
 
-- [ ] 5-day forecast
-- [ ] Multiple city comparison
-- [ ] Weather alerts
-- [ ] Dark mode
-- [ ] Unit toggle (Celsius/Fahrenheit)
-- [ ] Geolocation support
-- [ ] Search history
+- [ ] Dark mode toggle
+- [ ] Due dates and reminders
+- [ ] Task categories/tags
+- [ ] Drag-and-drop reordering
+- [ ] Priority levels
+- [ ] Export to JSON/CSV
+- [ ] Local backup feature

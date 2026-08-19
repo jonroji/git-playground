@@ -19,196 +19,341 @@ body {
     border-radius: 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
     padding: 40px;
-    max-width: 500px;
+    max-width: 600px;
     width: 100%;
+    animation: slideIn 0.5s ease-out;
 }
 
-.header {
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+.app-header {
     text-align: center;
     margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #f0f0f0;
 }
 
-.header h1 {
+.app-header h1 {
     color: #333;
     font-size: 2.5em;
-    margin-bottom: 5px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-.search-section {
+.app-header i {
+    margin-right: 10px;
+}
+
+.subtitle {
+    color: #999;
+    font-size: 0.95em;
+    font-weight: 300;
+}
+
+/* Input Section */
+.input-section {
+    margin-bottom: 25px;
+}
+
+.input-wrapper {
     display: flex;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
-#cityInput {
+.todo-input {
     flex: 1;
-    padding: 12px 15px;
+    padding: 15px 18px;
     border: 2px solid #e0e0e0;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 1em;
-    transition: border-color 0.3s;
+    transition: all 0.3s ease;
+    background: #fafafa;
 }
 
-#cityInput:focus {
+.todo-input:focus {
     outline: none;
     border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
-#searchBtn {
-    padding: 12px 30px;
+.add-btn {
+    padding: 15px 25px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     color: white;
     border: none;
-    border-radius: 8px;
-    font-size: 1em;
-    font-weight: 600;
+    border-radius: 12px;
+    font-size: 1.1em;
     cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    font-weight: 600;
 }
 
-#searchBtn:hover {
+.add-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
 }
 
-#searchBtn:active {
+.add-btn:active {
     transform: translateY(0);
 }
 
-.error-message {
-    color: #e74c3c;
-    padding: 12px;
-    background: #fadbd8;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    display: none;
-    text-align: center;
-}
-
-.error-message.show {
-    display: block;
-}
-
-.weather-info {
-    display: none;
-}
-
-.weather-info.show {
-    display: block;
-}
-
-.city-info {
-    text-align: center;
-    margin-bottom: 25px;
-    border-bottom: 2px solid #f0f0f0;
-    padding-bottom: 15px;
-}
-
-.city-info h2 {
-    color: #333;
-    font-size: 2em;
-    margin-bottom: 5px;
-}
-
-.city-info p {
-    color: #999;
-    font-size: 0.95em;
-}
-
-.main-weather {
+/* Filter Buttons */
+.filter-buttons {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-.temperature {
-    display: flex;
-    align-items: flex-start;
-    gap: 5px;
+.filter-btn {
+    padding: 8px 20px;
+    border: 2px solid #e0e0e0;
+    background: white;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #666;
+    font-weight: 500;
+    font-size: 0.9em;
 }
 
-#temp {
-    font-size: 4em;
-    font-weight: bold;
+.filter-btn:hover {
+    border-color: #667eea;
     color: #667eea;
 }
 
-.unit {
-    font-size: 1.5em;
-    color: #999;
-    margin-top: 10px;
+.filter-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
-.weather-desc {
-    text-align: right;
-}
-
-#description {
-    font-size: 1.2em;
-    color: #555;
-    text-transform: capitalize;
-    margin-bottom: 5px;
-}
-
-#feels-like {
-    font-size: 0.95em;
-    color: #999;
-}
-
-.weather-details {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding-top: 20px;
-    border-top: 2px solid #f0f0f0;
-}
-
-.detail-item {
-    text-align: center;
-    padding: 15px;
+/* Stats */
+.stats {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 25px;
+    padding: 15px 20px;
     background: #f9f9f9;
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
-.detail-item .label {
-    display: block;
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
     color: #999;
-    font-size: 0.85em;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 0.9em;
+    font-weight: 500;
 }
 
-.detail-item .value {
-    display: block;
+.stat-value {
+    color: #667eea;
+    font-size: 1.5em;
+    font-weight: 700;
+}
+
+/* Todo List */
+.todo-list {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+    background: #fafafa;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+    border-left: 4px solid #e0e0e0;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.todo-item:hover {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-left-color: #667eea;
+}
+
+.todo-item.completed {
+    opacity: 0.6;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.checkbox {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #667eea;
+}
+
+.todo-text {
+    flex: 1;
     color: #333;
-    font-size: 1.3em;
-    font-weight: 600;
+    font-size: 1em;
+    word-break: break-word;
+    transition: all 0.3s ease;
 }
 
+.todo-time {
+    color: #bbb;
+    font-size: 0.85em;
+    white-space: nowrap;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 1.1em;
+    padding: 5px 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    color: #e74c3c;
+    transform: scale(1.2);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #bbb;
+    display: none;
+}
+
+.empty-state.show {
+    display: block;
+}
+
+.empty-state i {
+    font-size: 3em;
+    margin-bottom: 15px;
+    display: block;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 1.05em;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.clear-btn {
+    padding: 10px 20px;
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.95em;
+}
+
+.clear-btn:hover {
+    background: #ffc107;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.clear-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive */
 @media (max-width: 600px) {
     .container {
         padding: 25px;
     }
 
-    .header h1 {
+    .app-header h1 {
         font-size: 2em;
     }
 
-    #temp {
-        font-size: 3em;
-    }
-
-    .search-section {
+    .input-wrapper {
         flex-direction: column;
     }
 
-    #searchBtn {
+    .add-btn {
         width: 100%;
     }
 
-    .weather-details {
-        grid-template-columns: 1fr;
+    .filter-buttons {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 6px 16px;
+        font-size: 0.85em;
+    }
+
+    .stats {
+        gap: 20px;
+        padding: 12px 15px;
+    }
+
+    .stat-value {
+        font-size: 1.3em;
+    }
+
+    .todo-item {
+        gap: 12px;
+        padding: 12px 15px;
+    }
+
+    .todo-text {
+        font-size: 0.95em;
     }
 }
