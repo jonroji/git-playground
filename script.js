@@ -48,9 +48,21 @@ function addTodo() {
 
     todos.unshift(todo);
     saveTodos();
+    showNotification('Task added successfully!');
     render();
     todoInput.value = '';
     todoInput.focus();
+}
+
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification show';
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    setTimeout(() => {
+        notification.classList.remove('show');
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
 }
 
 function deleteTodo(id) {
