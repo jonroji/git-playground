@@ -6,15 +6,34 @@ const clearBtn = document.getElementById('clearBtn');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const totalCount = document.getElementById('totalCount');
 const completedCount = document.getElementById('completedCount');
+const themeToggle = document.getElementById('themeToggle');
 
 let todos = JSON.parse(localStorage.getItem('todos')) || [];
 let currentFilter = 'all';
+let darkMode = localStorage.getItem('darkMode') === 'true';
 
 init();
 
 function init() {
+    initTheme();
     render();
     addEventListeners();
+}
+
+function initTheme() {
+    if (darkMode) {
+        document.documentElement.style.colorScheme = 'dark';
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+        document.documentElement.style.colorScheme = 'light';
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+}
+
+function toggleTheme() {
+    darkMode = !darkMode;
+    localStorage.setItem('darkMode', darkMode);
+    initTheme();
 }
 
 function addEventListeners() {
@@ -24,6 +43,7 @@ function addEventListeners() {
     });
 
     clearBtn.addEventListener('click', clearCompleted);
+    themeToggle.addEventListener('click', toggleTheme);
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
