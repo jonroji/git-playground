@@ -22,10 +22,10 @@ function init() {
 
 function initTheme() {
     if (darkMode) {
-        document.documentElement.style.colorScheme = 'dark';
+        document.body.classList.add('dark-mode');
         themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
     } else {
-        document.documentElement.style.colorScheme = 'light';
+        document.body.classList.remove('dark-mode');
         themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
     }
 }

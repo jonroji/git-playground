@@ -25,23 +25,169 @@ html {
     scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --primary: #667eea;
-        --primary-dark: #764ba2;
-        --accent: #f093fb;
-        --success: #4caf50;
-        --danger: #ff6b6b;
-        --warning: #ffc107;
-        --bg-light: #1a1a2e;
-        --bg-lighter: #16213e;
-        --text-dark: #e4e4e7;
-        --text-light: #a1a1a1;
-        --border: #2d3748;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-        --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-        --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
-    }
+body.dark-mode {
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a0a2e 50%, #16213e 100%);
+}
+
+body.dark-mode::before {
+    background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+}
+
+body.dark-mode :root {
+    --primary: #7c9ced;
+    --primary-dark: #9f7aea;
+    --accent: #f687b3;
+    --success: #68d391;
+    --danger: #fc8181;
+    --warning: #f6ad55;
+    --bg-light: #1a202c;
+    --bg-lighter: #2d3748;
+    --text-dark: #f7fafc;
+    --text-light: #cbd5e0;
+    --border: #4a5568;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.6);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.7);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+
+body.dark-mode .container {
+    background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .app-header {
+    border-bottom-color: #4a5568;
+}
+
+body.dark-mode .app-header h1 {
+    background: linear-gradient(135deg, #7c9ced 0%, #9f7aea 50%, #f687b3 100%);
+}
+
+body.dark-mode .todo-input {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #f7fafc;
+}
+
+body.dark-mode .todo-input::placeholder {
+    color: #718096;
+}
+
+body.dark-mode .todo-input:focus {
+    background: #1a202c;
+    border-color: #7c9ced;
+    box-shadow: 0 0 0 4px rgba(124, 156, 237, 0.25);
+}
+
+body.dark-mode .add-btn {
+    background: linear-gradient(135deg, #7c9ced 0%, #9f7aea 100%);
+    box-shadow: 0 8px 24px rgba(124, 156, 237, 0.4);
+}
+
+body.dark-mode .add-btn:hover {
+    box-shadow: 0 12px 32px rgba(124, 156, 237, 0.6);
+}
+
+body.dark-mode .filter-btn {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #cbd5e0;
+}
+
+body.dark-mode .filter-btn:hover {
+    border-color: #7c9ced;
+    color: #7c9ced;
+    background: #36486b;
+}
+
+body.dark-mode .filter-btn.active {
+    background: linear-gradient(135deg, #7c9ced 0%, #9f7aea 100%);
+    box-shadow: 0 8px 20px rgba(124, 156, 237, 0.5);
+}
+
+body.dark-mode .stats {
+    background: linear-gradient(135deg, #2d3748 0%, #36486b 100%);
+    border-color: #4a5568;
+}
+
+body.dark-mode .stat-label {
+    color: #a0aec0;
+}
+
+body.dark-mode .stat-value {
+    background: linear-gradient(135deg, #7c9ced 0%, #f687b3 100%);
+}
+
+body.dark-mode .todo-item {
+    background: linear-gradient(135deg, #2d3748 0%, #36486b 100%);
+    border-left-color: #4a5568;
+    color: #f7fafc;
+}
+
+body.dark-mode .todo-item:hover {
+    background: linear-gradient(135deg, #36486b 0%, #2d3748 100%);
+    box-shadow: 0 8px 24px rgba(124, 156, 237, 0.3);
+    border-left-color: #7c9ced;
+}
+
+body.dark-mode .todo-item.completed {
+    background: linear-gradient(135deg, #1a202c 0%, #1e2734 100%);
+}
+
+body.dark-mode .todo-text {
+    color: #e2e8f0;
+}
+
+body.dark-mode .todo-time {
+    background: rgba(124, 156, 237, 0.2);
+    color: #7c9ced;
+}
+
+body.dark-mode .theme-toggle {
+    background: linear-gradient(135deg, #7c9ced 0%, #9f7aea 100%);
+    box-shadow: 0 4px 15px rgba(124, 156, 237, 0.4);
+}
+
+body.dark-mode .theme-toggle:hover {
+    box-shadow: 0 6px 20px rgba(124, 156, 237, 0.6);
+}
+
+body.dark-mode .clear-btn {
+    background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+    border: none;
+    color: white;
+}
+
+body.dark-mode .clear-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #f99e42 0%, #dd6b20 100%);
+    box-shadow: 0 8px 20px rgba(245, 101, 66, 0.5);
+}
+
+body.dark-mode .empty-state i {
+    color: #718096;
+}
+
+body.dark-mode .empty-state p {
+    color: #a0aec0;
+}
+
+body.dark-mode .delete-btn:hover {
+    background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+    box-shadow: 0 4px 12px rgba(252, 129, 129, 0.5);
+}
+
+body.dark-mode ::-webkit-scrollbar-track {
+    background: #1a202c;
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #7c9ced, #f687b3);
+}
+
+body.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #9f7aea, #7c9ced);
 }
 
 body {
