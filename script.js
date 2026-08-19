@@ -37,12 +37,16 @@ function addEventListeners() {
 
 function addTodo() {
     const text = todoInput.value.trim();
-    if (!text) return;
+    if (!text) {
+        showAlert('Task cannot be empty!');
+        return;
+    }
 
     const todo = {
         id: Date.now(),
         text,
         completed: false,
+        priority: 'normal',
         createdAt: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
     };
 
@@ -51,6 +55,10 @@ function addTodo() {
     render();
     todoInput.value = '';
     todoInput.focus();
+}
+
+function showAlert(message) {
+    alert(message);
 }
 
 function deleteTodo(id) {
